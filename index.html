@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PEGAS — Банный комплекс в Кыштыме</title>
+
+<meta name="description"
+content="Банный комплекс PEGAS в Кыштыме. Отдых от городской суеты. Боровая улица, 14. Круглосуточно.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --background: #101310;
+  --surface: #171c17;
+  --surface-light: #20261f;
+  --gold: #d1b17b;
+  --gold-light: #ebd3a8;
+  --white: #f6f2ea;
+  --muted: #aaaFA7;
+  --border: rgba(209,177,123,.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 95px;
+}
+
+body {
+  background: var(--background);
+  color: var(--white);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin: auto;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+h2 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+p {
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.section {
+  padding: 110px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 600;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.btn {
+  border: 1px solid var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--gold);
+  color: #171a14;
+  padding: 19px 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  transition: .35s;
+}
+
+.btn:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: var(--gold-light);
+  background: transparent;
+  border-color: rgba(209,177,123,.55);
+}
+
+.btn-outline:hover {
+  color: #171a14;
+}
+
+.demo {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 50;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: #101310ec;
+  color: var(--gold);
+  font-size: 10px;
+  pointer-events: none;
+}
+
+/* Шапка */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  transition: .4s;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+header.scrolled {
+  background: rgba(13,17,14,.96);
+  backdrop-filter: blur(20px);
+}
+
+.nav {
+  height: 91px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.logo-main {
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  letter-spacing: 7px;
+  font-weight: 600;
+}
+
+.logo-sub {
+  margin-top: 8px;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #d7ccba;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+nav a {
+  font-size: 13px;
+  color: #e6e4dd;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.nav .btn {
+  padding: 14px 22px;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: var(--gold);
+  border: none;
+  font-size: 28px;
+}
+
+/* Главный экран */
+
+.hero {
+  min-height: 850px;
+  height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #1a241e;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: zoom 18s alternate infinite;
+}
+
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(9,15,11,.93) 0%,
+      rgba(10,15,11,.69) 45%,
+      rgba(12,16,12,.26) 100%),
+    linear-gradient(0deg,
+      #101310 0%,
+      transparent 35%),
+    rgba(8,15,10,.19);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 65px;
+}
+
+.hero-content {
+  max-width: 850px;
+  animation: entrance 1.1s ease;
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero h1 {
+  font-size: clamp(64px, 8vw, 120px);
+  line-height: .99;
+  margin: 25px 0 30px;
+  letter-spacing: -2px;
+}
+
+.hero h1 em {
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.hero p {
+  font-size: 17px;
+  max-width: 530px;
+  color: #d0d2ca;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-rating {
+  margin-top: 45px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #ddd;
+  font-size: 13px;
+}
+
+.stars {
+  color: #efc674;
+  letter-spacing: 3px;
+}
+
+.hero-rating strong {
+  color: #fff;
+  font-size: 19px;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 36px;
+  z-index: 3;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #a7ada6;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  height: 7px;
+  width: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #9ccf8c;
+  box-shadow: 0 0 15px #9ccf8c;
+}
+
+/* О комплексе */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.about-images {
+  position: relative;
+  padding: 0 35px 35px 0;
+}
+
+.about-images img {
+  height: 570px;
+  border-radius: 3px;
+}
+
+.about-images::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 30px 0 0 30px;
+  border: 1px solid var(--border);
+  z-index: -1;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+}
+
+.about-label {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: var(--gold);
+  color: #141a13;
+  width: 155px;
+  height: 155px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-label b {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.about-label span {
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.about-text .btn {
+  margin-top: 15px;
+}
+
+/* Преимущества */
+
+.features {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.feature {
+  padding: 45px 35px;
+  border-right: 1px solid var(--border);
+}
+
+.feature:first-child {
+  padding-left: 0;
+}
+
+.feature:last-child {
+  border-right: none;
+}
+
+.feature-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 55px;
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.feature h3 {
+  font-size: 31px;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  font-size: 14px;
+}
+
+/* Услуги */
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 35px;
+  margin-bottom: 45px;
+}
+
+.section-top h2 {
+  margin-bottom: 0;
+}
+
+.section-top p {
+  max-width: 360px;
+  font-size: 14px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: .4s;
+  position: relative;
+}
+
+.service:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.service-photo {
+  height: 270px;
+  overflow: hidden;
+}
+
+.service-photo img {
+  height: 100%;
+  transition: .65s;
+}
+
+.service:hover img {
+  transform: scale(1.08);
+}
+
+.service-info {
+  padding: 28px;
+}
+
+.service h3 {
+  font-size: 33px;
+  margin-bottom: 13px;
+}
+
+.service p {
+  font-size: 14px;
+  min-height: 85px;
+}
+
+.price {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.price a {
+  font-size: 24px;
+  color: var(--gold);
+}
+
+/* Галерея */
+
+.gallery-section {
+  background: var(--surface);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-rows: 260px 260px;
+  gap: 14px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  position: relative;
+  background: #222c23;
+  cursor: zoom-in;
+  border: none;
+}
+
+.gallery-item img {
+  height: 100%;
+  transition: .55s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+  filter: brightness(1.12);
+}
+
+.gallery-item:first-child {
+  grid-row: span 2;
+}
+
+.gallery-item::after {
+  content: '↗';
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  bottom: 18px;
+  right: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff7a;
+  background: #0005;
+  color: white;
+  font-size: 20px;
+  opacity: 0;
+  transition: .3s;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+.caption {
+  font-size: 12px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.95);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-height: 85vh;
+  max-width: 1100px;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 43px;
+  color: white;
+  border: none;
+  background: transparent;
+}
+
+/* Рейтинг */
+
+.rating-section {
+  text-align: center;
+}
+
+.rating-section .eyebrow {
+  justify-content: center;
+}
+
+.rating-section .eyebrow::after {
+  content: '';
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.big-rating {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 110px;
+  color: var(--gold-light);
+  line-height: 1;
+  margin: 20px 0;
+}
+
+.rating-section .stars {
+  font-size: 27px;
+  letter-spacing: 8px;
+}
+
+.rating-section p {
+  margin: 18px 0 28px;
+}
+
+/* Бронирование */
+
+.booking-section {
+  background:
+    linear-gradient(rgba(15,21,16,.91),rgba(15,21,16,.95)),
+    url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=85')
+    center / cover;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.booking {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.booking-text p {
+  margin-bottom: 20px;
+}
+
+.booking-form {
+  padding: 35px;
+  background: #151b16ef;
+  border: 1px solid var(--border);
+}
+
+.booking-form h3 {
+  font-size: 36px;
+  margin-bottom: 23px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  color: #cccfc5;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid #394136;
+  color: var(--white);
+  background: #101510;
+  padding: 15px;
+  outline: none;
+  color-scheme: dark;
+  transition: .3s;
+  border-radius: 0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.booking-form .btn {
+  width: 100%;
+}
+
+.form-note {
+  margin-top: 18px;
+  font-size: 11px;
+}
+
+.booking-result {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: #202c20;
+  border: 1px solid var(--border);
+  color: var(--gold-light);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.booking-result.active {
+  display: block;
+}
+
+.booking-result pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  color: var(--white);
+  margin: 15px 0;
+}
+
+/* Контакты */
+
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.contact-item {
+  border-bottom: 1px solid var(--border);
+  padding: 23px 0;
+}
+
+.contact-item small {
+  color: var(--gold);
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.contact-item strong {
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.contacts .btn {
+  margin-top: 30px;
+}
+
+.map-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 40%, #354438, #172119);
+  border: 1px solid var(--border);
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 35px;
+  overflow: hidden;
+}
+
+.map-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#d1b17b0b 1px, transparent 1px),
+    linear-gradient(90deg, #d1b17b0b 1px, transparent 1px);
+  background-size: 35px 35px;
+  transform: rotate(-12deg) scale(1.5);
+}
+
+.map-card > * {
+  position: relative;
+}
+
+.map-pin {
+  width: 85px;
+  height: 85px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  margin-bottom: 24px;
+  background: #d1b17b12;
+}
+
+.map-card h3 {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.map-card p {
+  max-width: 280px;
+}
+
+/* Подвал */
+
+footer {
+  background: #0b0e0b;
+  padding: 45px 0;
+  border-top: 1px solid var(--border);
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-row p {
+  font-size: 12px;
+}
+
+.footer-row a.top {
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.reveal {
+  transition: opacity .8s, transform .8s;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Мобильная версия */
+
+@media(max-width: 1000px) {
+
+  nav {
+    gap: 18px;
+  }
+
+  .about,
+  .booking,
+  .contacts {
+    gap: 40px;
+  }
+
+  .service-info {
+    padding: 20px;
+  }
+
+  .service h3 {
+    font-size: 28px;
+  }
+
+}
+
+@media(max-width: 850px) {
+
+  .nav {
+    height: 75px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav > .btn {
+    display: none;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 75px;
+    width: 100%;
+    padding: 30px 5%;
+    background: #101510;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  nav a {
+    font-size: 18px;
+    padding: 9px 0;
+  }
+
+  .about, .booking, .contacts {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 75px 0;
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .service-photo {
+    height: 320px;
+  }
+
+  .service p {
+    min-height: auto;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature,
+  .feature:first-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 30px 0;
+  }
+
+  .section-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .gallery-item {
+    height: 220px;
+  }
+
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+    height: 320px;
+  }
+
+  .hero {
+    min-height: 780px;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 11vw, 90px);
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(0deg, #101310, transparent 50%),
+      rgba(8,15,10,.68);
+  }
+
+}
+
+@media(max-width: 520px) {
+
+  .logo-main {
+    font-size: 30px;
+  }
+
+  .hero {
+    min-height: 800px;
+    height: 100svh;
+  }
+
+  .hero h1 {
+    font-size: 57px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    margin-top: 30px;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .hero-rating {
+    gap: 8px;
+    margin-top: 30px;
+    font-size: 11px;
+  }
+
+  .hero-bottom {
+    font-size: 10px;
+    bottom: 55px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .about-images img {
+    height: 390px;
+  }
+
+  .about-label {
+    height: 120px;
+    width: 120px;
+  }
+
+  .about-label b {
+    font-size: 43px;
+  }
+
+  .service-photo {
+    height: 240px;
+  }
+
+  .gallery-item {
+    height: 160px;
+  }
+
+  .gallery-item:first-child {
+    height: 240px;
+  }
+
+  .booking-form {
+    padding: 22px 17px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .map-card {
+    min-height: 340px;
+  }
+
+  .footer-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .big-rating {
+    font-size: 90px;
+  }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="demo">Демонстрационный сайт</div>
+
+<header id="header">
+  <div class="container nav">
+
+    <a class="logo" href="#home">
+      <span class="logo-main">PEGAS</span>
+      <span class="logo-sub">БАННЫЙ КОМПЛЕКС</span>
+    </a>
+
+    <nav id="navigation">
+      <a href="#about">О комплексе</a>
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a href="#booking" class="btn btn-outline">
+      Выбрать дату ↗
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Открыть меню"
+            aria-expanded="false">☰</button>
+
+  </div>
+</header>
+
+<main>
+
+<!-- Главная -->
+
+<section class="hero" id="home">
+
+  <img class="hero-image"
+       src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=85"
+       alt="Иллюстрация атмосферы отдыха">
+
+  <div class="container hero-inner">
+
+    <div class="hero-content">
+
+      <div class="eyebrow">Кыштым · Банный комплекс</div>
+
+      <h1>
+        Время для себя.<br>
+        <em>Время для отдыха.</em>
+      </h1>
+
+      <p>
+        Оставьте повседневные заботы за дверью.
+        Проведите вечер в приятной компании и насладитесь
+        атмосферой тепла и спокойствия в PEGAS.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#booking" class="btn">
+          Выбрать дату <span>↗</span>
+        </a>
+
+        <a href="#gallery" class="btn btn-outline">
+          Посмотреть галерею
+        </a>
+
+      </div>
+
+      <a class="hero-rating"
+         href="https://yandex.ru/maps/-/CXdHmU1y"
+         target="_blank" rel="noopener noreferrer">
+
+        <span class="stars">★★★★★</span>
+        <strong>4,9</strong>
+        <span>135 оценок на Яндекс Картах</span>
+
+      </a>
+
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+
+    <span class="open">
+      <span class="dot"></span>
+      Работаем круглосуточно
+    </span>
+
+    <span>Кыштым, Боровая улица, 14</span>
+
+  </div>
+
+</section>
+
+<!-- О комплексе -->
+
+<section id="about" class="section">
+
+  <div class="container about">
+
+    <div class="about-images reveal">
+
+      <img loading="lazy"
+           src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=85"
+           alt="Демонстрационная фотография зоны отдыха">
+
+      <div class="about-label">
+        <b>24/7</b>
+        <span>ЖДЁМ ВАС</span>
+      </div>
+
+    </div>
+
+    <div class="about-text reveal">
+
+      <div class="eyebrow">О комплексе</div>
+
+      <h2>
+        Отдых, который<br>
+        <em>вы заслужили</em>
+      </h2>
+
+      <p>
+        PEGAS — банный комплекс в Кыштыме, куда можно
+        приехать, чтобы отвлечься от повседневных забот,
+        провести время с близкими и устроить праздник.
+      </p>
+
+      <p>
+        Соберите друзей, выберите удобное время
+        и посвятите несколько часов настоящему отдыху.
+      </p>
+
+      <p>
+        Мы находимся на Боровой улице, 14.
+        Комплекс работает круглосуточно.
+      </p>
+
+      <a class="btn btn-outline" href="#contacts">
+        Как нас найти ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Преимущества -->
+
+<section class="features">
+
+  <div class="container feature-grid">
+
+    <div class="feature reveal">
+      <div class="feature-number">24/7</div>
+      <h3>В любое время</h3>
+      <p>
+        Выбирайте удобное время для отдыха,
+        днём или ночью.
+      </p>
+    </div>
+
+    <div class="feature reveal">
+      <div class="feature-number">4,9</div>
+      <h3>Высокая оценка</h3>
+      <p>
+        Рейтинг комплекса согласно предоставленной
+        карточке Яндекс Карт.
+      </p>
+    </div>
+
+    <div class="feature reveal">
+      <div class="feature-number">135</div>
+      <h3>Оценок гостей</h3>
+      <p>
+        Ознакомьтесь с впечатлениями посетителей
+        на Яндекс Картах.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Услуги -->
+
+<section id="services" class="section">
+
+  <div class="container">
+
+    <div class="section-top reveal">
+
+      <div>
+        <div class="eyebrow">Форматы отдыха</div>
+        <h2>Ваш идеальный <em>вечер</em></h2>
+      </div>
+
+      <p>
+        Выберите подходящий формат отдыха.
+        Актуальную стоимость, вместимость и доступность
+        уточняйте у администратора.
+      </p>
+
+    </div>
+
+    <div class="services">
+
+      <article class="service reveal">
+
+        <div class="service-photo">
+          <img loading="lazy"
+               src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85"
+               alt="Иллюстрация банного отдыха">
+        </div>
+
+        <div class="service-info">
+
+          <h3>Банный отдых</h3>
+
+          <p>
+            Устройте себе перерыв от повседневной суеты
+            и посвятите время восстановлению сил.
+          </p>
+
+          <div class="price">
+            <span>Уточнить стоимость</span>
+            <a href="#booking"
+               data-service="Банный отдых"
+               aria-label="Выбрать банный отдых">↗</a>
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="service reveal">
+
+        <div class="service-photo">
+          <img loading="lazy"
+               src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85"
+               alt="Иллюстрация отдыха с друзьями">
+        </div>
+
+        <div class="service-info">
+
+          <h3>Отдых с друзьями</h3>
+
+          <p>
+            Соберите близких людей и проведите время
+            за приятными разговорами в хорошей компании.
+          </p>
+
+          <div class="price">
+            <span>Уточнить стоимость</span>
+            <a href="#booking"
+               data-service="Отдых с друзьями"
+               aria-label="Выбрать отдых с друзьями">↗</a>
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="service reveal">
+
+        <div class="service-photo">
+          <img loading="lazy"
+               src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85"
+               alt="Иллюстрация праздника">
+        </div>
+
+        <div class="service-info">
+
+          <h3>Праздники</h3>
+
+          <p>
+            Отметьте день рождения, памятную дату
+            или другое важное событие в кругу близких.
+          </p>
+
+          <div class="price">
+            <span>Уточнить стоимость</span>
+            <a href="#booking"
+               data-service="Праздник"
+               aria-label="Выбрать праздник">↗</a>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Галерея -->
+
+<section id="gallery" class="section gallery-section">
+
+  <div class="container">
+
+    <div class="section-top reveal">
+
+      <div>
+        <div class="eyebrow">Фотогалерея</div>
+        <h2>Атмосфера <em>отдыха</em></h2>
+      </div>
+
+      <p>
+        Тепло, уют и несколько часов,
+        которые принадлежат только вам.
+      </p>
+
+    </div>
+
+    <div class="gallery reveal">
+
+      <button class="gallery-item">
+        <img loading="lazy"
+             src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85"
+             alt="Атмосфера отдыха — иллюстрация">
+      </button>
+
+      <button class="gallery-item">
+        <img loading="lazy"
+             src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=85"
+             alt="Зона отдыха — иллюстрация">
+      </button>
+
+      <button class="gallery-item">
+        <img loading="lazy"
+             src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=85"
+             alt="Бассейн — иллюстрация">
+      </button>
+
+      <button class="gallery-item">
+        <img loading="lazy"
+             src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+             alt="Интерьер — иллюстрация">
+      </button>
+
+      <button class="gallery-item">
+        <img loading="lazy"
+             src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=85"
+             alt="Спа — иллюстрация">
+      </button>
+
+    </div>
+
+    <p class="caption">
+      Демонстрационные изображения Unsplash.
+      Не являются фотографиями банного комплекса PEGAS.
+    </p>
+
+  </div>
+
+</section>
+
+<div id="lightbox"
+     class="lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Просмотр фотографии">
+
+  <button id="closeLightbox"
+          aria-label="Закрыть фотографию">×</button>
+
+  <img id="lightboxImage" alt="">
+
+</div>
+
+<!-- Отзывы -->
+
+<section class="section rating-section" id="reviews">
+
+  <div class="container reveal">
+
+    <div class="eyebrow">Мнение гостей</div>
+
+    <h2>Нам доверяют <em>гости</em></h2>
+
+    <div class="big-rating">4,9</div>
+
+    <div class="stars">★★★★★</div>
+
+    <p>
+      На основании 135 оценок в Яндекс Картах
+      на момент предоставления информации.
+    </p>
+
+    <a class="btn btn-outline"
+       href="https://yandex.ru/maps/-/CXdHmU1y"
+       target="_blank"
+       rel="noopener noreferrer">
+       Читать отзывы на Яндекс Картах ↗
+    </a>
+
+  </div>
+
+</section>
+
+<!-- Бронирование -->
+
+<section class="section booking-section" id="booking">
+
+  <div class="container booking">
+
+    <div class="booking-text reveal">
+
+      <div class="eyebrow">Бронирование</div>
+
+      <h2>
+        Запланируйте<br>
+        <em>свой отдых</em>
+      </h2>
+
+      <p>
+        Выберите удобную дату, время и количество гостей,
+        чтобы подготовить заявку для администратора.
+      </p>
+
+      <p>
+        Свободное время и окончательную стоимость
+        необходимо подтвердить у представителя комплекса.
+      </p>
+
+      <div class="open">
+        <span class="dot"></span>
+        Круглосуточно
+      </div>
+
+    </div>
+
+    <form id="bookingForm" class="booking-form reveal">
+
+      <h3>Выбрать дату</h3>
+
+      <div class="field">
+        <label for="guestName">Ваше имя</label>
+        <input type="text"
+               id="guestName"
+               placeholder="Как к вам обращаться?"
+               maxlength="60"
+               autocomplete="given-name"
+               required>
+      </div>
+
+      <div class="form-row">
+
+        <div class="field">
+          <label for="date">Дата посещения</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div class="field">
+          <label for="time">Время начала</label>
+          <input type="time" id="time" required>
+        </div>
+
+      </div>
+
+      <div class="form-row">
+
+        <div class="field">
+
+          <label for="guests">Количество гостей</label>
+
+          <input type="number"
+                 id="guests"
+                 min="1"
+                 max="100"
+                 value="4"
+                 required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="hours">Продолжительность</label>
+
+          <select id="hours">
+            <option value="1">1 час</option>
+            <option value="2" selected>2 часа</option>
+            <option value="3">3 часа</option>
+            <option value="4">4 часа</option>
+            <option value="5">5 часов</option>
+            <option value="6">6 часов</option>
+            <option value="8">8 часов</option>
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label for="service">Формат отдыха</label>
+
+        <select id="service">
+          <option>Банный отдых</option>
+          <option>Отдых с друзьями</option>
+          <option>Праздник</option>
+          <option>Другой вариант</option>
+        </select>
+
+      </div>
+
+      <div class="field">
+
+        <label for="comment">Дополнительные пожелания</label>
+
+        <textarea id="comment"
+                  maxlength="500"
+                  placeholder="Расскажите о ваших пожеланиях"></textarea>
+
+      </div>
+
+      <button type="submit" class="btn">
+        Подготовить заявку ↗
+      </button>
+
+      <p class="form-note">
+        Демонстрационная форма. Данные не отправляются
+        и не сохраняются. Для бронирования необходимо
+        связаться с администратором.
+      </p>
+
+      <div class="booking-result"
+           id="bookingResult"
+           aria-live="polite">
+
+        <strong>Заявка подготовлена</strong>
+
+        <pre id="bookingText"></pre>
+
+        <button type="button"
+                class="btn btn-outline"
+                id="copyBooking">
+          Скопировать заявку
+        </button>
+
+        <p class="form-note" id="copyStatus"></p>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- Контакты -->
+
+<section class="section" id="contacts">
+
+  <div class="container contacts">
+
+    <div class="reveal">
+
+      <div class="eyebrow">Контакты</div>
+
+      <h2>Ждём вас<br>в <em>PEGAS</em></h2>
+
+      <div class="contact-item">
+
+        <small>Наш адрес</small>
+
+        <strong>
+          Челябинская область,<br>
+          Кыштым, Боровая улица, 14
+        </strong>
+
+      </div>
+
+      <div class="contact-item">
+
+        <small>Режим работы</small>
+
+        <strong>
+          <span class="dot"></span>
+          &nbsp; Круглосуточно
+        </strong>
+
+      </div>
+
+      <div class="contact-item">
+
+        <small>Телефон администратора</small>
+
+        <a href="https://yandex.ru/maps/-/CXdHmU1y"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <strong>Посмотреть номер на Яндекс Картах ↗</strong>
+
+        </a>
+
+      </div>
+
+      <a href="https://yandex.ru/maps/-/CXdHmU1y"
+         class="btn"
+         target="_blank"
+         rel="noopener noreferrer">
+        Связаться с комплексом ↗
+      </a>
+
+    </div>
+
+    <div class="map-card reveal">
+
+      <div class="map-pin">
+
+        <svg width="38"
+             height="38"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="#d1b17b"
+             stroke-width="1.4"
+             aria-hidden="true">
+
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+
+          <circle cx="12" cy="10" r="2.7"/>
+
+        </svg>
+
+      </div>
+
+      <h3>PEGAS</h3>
+
+      <p>Кыштым, Боровая улица, 14</p>
+
+      <a href="https://yandex.ru/maps/-/CXdHmU1y"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn btn-outline">
+        Открыть на карте ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="container footer-row">
+
+    <a class="logo" href="#home">
+      <span class="logo-main">PEGAS</span>
+      <span class="logo-sub">БАННЫЙ КОМПЛЕКС</span>
+    </a>
+
+    <p>
+      Демонстрационный дизайн сайта.<br>
+      Неофициальная версия.
+    </p>
+
+    <a href="#home" class="top">Наверх ↑</a>
+
+  </div>
+
+</footer>
+
+<script>
+
+const header = document.getElementById('header');
+const navigation = document.getElementById('navigation');
+const menuToggle = document.getElementById('menuToggle');
+
+function updateHeader() {
+  header.classList.toggle('scrolled', window.scrollY > 35);
+}
+
+window.addEventListener('scroll', updateHeader, {
+  passive: true
+});
+
+updateHeader();
+
+// Мобильное меню
+
+menuToggle.addEventListener('click', () => {
+
+  const opened = navigation.classList.toggle('active');
+
+  menuToggle.textContent = opened ? '×' : '☰';
+
+  menuToggle.setAttribute('aria-expanded', String(opened));
+
+});
+
+navigation.querySelectorAll('a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    navigation.classList.remove('active');
+
+    menuToggle.textContent = '☰';
+
+    menuToggle.setAttribute('aria-expanded', 'false');
+
+  });
+
+});
+
+// Анимация при прокрутке
+
+if ('IntersectionObserver' in window) {
+
+  document.documentElement.classList.add('js');
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('visible');
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.08
+  });
+
+  document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+  });
+
+}
+
+// Галерея
+
+const lightbox = document.getElementById('lightbox');
+
+const lightboxImage =
+  document.getElementById('lightboxImage');
+
+const closeButton =
+  document.getElementById('closeLightbox');
+
+let previousFocus;
+
+document.querySelectorAll('.gallery-item').forEach(item => {
+
+  item.addEventListener('click', () => {
+
+    previousFocus = item;
+
+    const image = item.querySelector('img');
+
+    lightboxImage.src = image.src;
+
+    lightboxImage.alt = image.alt;
+
+    lightbox.classList.add('active');
+
+    document.body.style.overflow = 'hidden';
+
+    closeButton.focus();
+
+  });
+
+});
+
+function closeGallery() {
+
+  lightbox.classList.remove('active');
+
+  document.body.style.overflow = '';
+
+  if (previousFocus) previousFocus.focus();
+
+}
+
+closeButton.addEventListener('click', closeGallery);
+
+lightbox.addEventListener('click', event => {
+
+  if (event.target === lightbox) closeGallery();
+
+});
+
+document.addEventListener('keydown', event => {
+
+  if (
+    event.key === 'Escape' &&
+    lightbox.classList.contains('active')
+  ) {
+    closeGallery();
+  }
+
+});
+
+// Выбор формата отдыха
+
+document.querySelectorAll('[data-service]').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    document.getElementById('service').value =
+      link.dataset.service;
+
+  });
+
+});
+
+// Текущая дата по времени Кыштыма
+
+function kystymDateTime() {
+
+  const parts = new Intl.DateTimeFormat('en-GB', {
+
+    timeZone: 'Asia/Yekaterinburg',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+
+  }).formatToParts(new Date());
+
+  const values = Object.fromEntries(
+    parts.map(part => [part.type, part.value])
+  );
+
+  return {
+    date: `${values.year}-${values.month}-${values.day}`,
+    time: `${values.hour}:${values.minute}`
+  };
+
+}
+
+const dateField = document.getElementById('date');
+
+dateField.min = kystymDateTime().date;
+
+// Форма подготовки бронирования
+
+const bookingForm = document.getElementById('bookingForm');
+
+const bookingResult =
+  document.getElementById('bookingResult');
+
+const bookingText =
+  document.getElementById('bookingText');
+
+const copyStatus =
+  document.getElementById('copyStatus');
+
+bookingForm.addEventListener('input', () => {
+
+  bookingResult.classList.remove('active');
+
+  copyStatus.textContent = '';
+
+});
+
+bookingForm.addEventListener('submit', event => {
+
+  event.preventDefault();
+
+  const name =
+    document.getElementById('guestName').value.trim();
+
+  const date = dateField.value;
+
+  const time =
+    document.getElementById('time').value;
+
+  const guests =
+    document.getElementById('guests').value;
+
+  const hours =
+    document.getElementById('hours').value;
+
+  const service =
+    document.getElementById('service').value;
+
+  const comment =
+    document.getElementById('comment').value.trim();
+
+  const current = kystymDateTime();
+
+  if (!name) {
+
+    alert('Пожалуйста, укажите имя.');
+
+    return;
+
+  }
+
+  if (
+    date < current.date ||
+    (date === current.date && time <= current.time)
+  ) {
+
+    alert('Выберите будущее время посещения.');
+
+    return;
+
+  }
+
+  const formattedDate =
+    date.split('-').reverse().join('.');
+
+  const text =
+`Здравствуйте! Хочу уточнить возможность бронирования банного комплекса PEGAS.
+
+Имя: ${name}
+Дата: ${formattedDate}
+Время: ${time}
+Количество гостей: ${guests}
+Продолжительность: ${hours} ч.
+Формат: ${service}
+Пожелания: ${comment || 'Нет'}
+
+Подскажите, свободно ли это время и какая будет стоимость?`;
+
+  bookingText.textContent = text;
+
+  bookingResult.classList.add('active');
+
+  bookingResult.scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
+
+});
+
+document.getElementById('copyBooking')
+.addEventListener('click', async () => {
+
+  const text = bookingText.textContent;
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+
+    copyStatus.textContent =
+      'Текст скопирован. Отправьте его администратору.';
+
+  } catch {
+
+    window.prompt('Скопируйте текст заявки:', text);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
